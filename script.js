@@ -41,23 +41,52 @@ Promise.all(requetes).then((resultats) => {
 function afficherPokemons(pokemons) {
   // ÉTAPE 5 (tri) : on vide le conteneur pour éviter les doublons quand on trie
 
+
   // ÉTAPE 1 : regarde dans la console (F12) ce que contient "pokemons"
   console.log(pokemons);
+  pokedex.innerHTML = "";
 
   // ÉTAPE 2 : affiche UNE carte, celle du premier Pokémon (pokemons[0])
   // On veut afficher son id - nom - image - type - attaque : - capacité :
   // Il faut également qu'elle ait un bouton de mise en favoris : <button class="favorite-btn">★</button>
   // -> Regarde bien style.css pour ajouter les classes adéquates
+//     const pokemon = pokemons[0];
+//     console.log(pokemon);
 
+// const carte = `
+//   <li class="card">
+//     <button class="favorite-btn">★</button>
+//     <p>#${pokemon.id}</p>
+//     <h2 class="card-title">${pokemon.name}</h2>
+//     <img class="card-image" src="${pokemon.image}" alt="${pokemon.name}">
+//     <p>${pokemon.types}</p>
+//     <p>Attaque : ${pokemon.attack} </p>
+//     <p>Capacité : ${pokemon.ability}</p>
+//   </li>`;
+
+//   pokedex.insertAdjacentHTML('afterbegin',carte);
   // ÉTAPE 3 : remplace cette carte unique par une boucle forEach
   // pour afficher une carte par Pokémon
+pokemons.forEach((pokemon) => {
+  const carte = `
+  <li class="card">
+    <button class="favorite-btn">★</button>
+    <p>#${pokemon.id}</p>
+    <a href="pokemon.html?id=${pokemon.id}"><h2 class="card-title">${pokemon.name}</h2></a>
+    <img class="card-image" src="${pokemon.image}" alt="${pokemon.name}">
+    <p>${pokemon.types}</p>
+    <p>Attaque : ${pokemon.attack} </p>
+    <p>Capacité : ${pokemon.ability}</p>
+  </li>`;
 
+pokedex.insertAdjacentHTML('beforeend' ,carte);
+})
   // ÉTAPE 6 : dans la carte, ajoute un lien <a href="pokemon.html?id=${pokemon.id}">
   // vers la page du Pokémon (voir le README), puis écris pokemon.js
 
 
   // ÉTAPE 4 (favoris) : une fois les cartes affichées, appelle activerFavoris() ici
-
+activerFavoris();
 }
 
 // ÉTAPE 4 : clic sur l'étoile
@@ -67,6 +96,15 @@ function activerFavoris() {
   // 2. Pour chaque bouton, ajoute un addEventListener('click', ...)
   // 3. Dans la fonction, bascule la classe "is-favorite" avec classList.toggle(...)
 
+  const buttonFavoris = document.querySelectorAll(".favorite-btn");
+  console.log(buttonFavoris);
+
+ buttonFavoris.forEach((buttonFavori) =>{
+ buttonFavori.addEventListener('click', () => {
+ buttonFavori.classList.toggle("is-favorite");
+ })
+
+ })
 
 }
 
@@ -78,8 +116,24 @@ function activerFavoris() {
 //   - attaque : (a, b) => b.attack - a.attack   (les plus forts en premier)
 //   - id      : à toi de trouver ! (c'est un nombre, comme l'attaque, mais dans l'ordre croissant)
 
+const buttonTriId = document.getElementById("tri-id");
+const buttonTriNom = document.getElementById("tri-nom");
+const buttonTriAttaque = document.getElementById("tri-attaque");
 
+buttonTriId.addEventListener('click',() => {
+pokemons.sort((a, b) => a.id - b.id)
+afficherPokemons(pokemons)
+})
 
+buttonTriNom.addEventListener('click',() => {
+pokemons.sort((a, b) => a.name.localeCompare(b.name))
+afficherPokemons(pokemons)
+})
+
+buttonTriAttaque.addEventListener('click',() => {
+pokemons.sort((a, b) => b.attack - a.attack)  
+afficherPokemons(pokemons)
+})
 
 
 

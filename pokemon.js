@@ -41,7 +41,7 @@ function afficherPokemon(pokemon) {
 
 
     // 2. Récupère le conteneur
-
+const mainId = document.getElementById('pokemon-detail');
 
     // 3. Écris le HTML du Pokémon dans une variable (interpolation avec ${...}) :
     //    - un <h1> avec le nom
@@ -49,6 +49,8 @@ function afficherPokemon(pokemon) {
     //    - son numéro, ses types, son attaque, sa capacité, sa taille (m) et son poids (kg) dans des <p>
     //    Astuce : mets l'image et les <p> dans <div class="detail"> et <div class="detail-info">
     //    (voir le README pour le schéma)
+
+const html = 
 
     // 4. Ajoute ce HTML dans le conteneur avec insertAdjacentHTML
 
